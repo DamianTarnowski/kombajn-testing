@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <PackageId>Kombajn.Postgres.SchemaPool</PackageId>
+    <Description>Give each integration test a fresh PostgreSQL schema in an existing test database. Use Npgsql connections and inspect tables and migration history before cleanup.</Description>
+    <PackageTags>testing;postgresql;npgsql;schemas;integration-tests</PackageTags>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="README.md" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <PackageReference Include="Npgsql" Version="10.0.4" />
+  </ItemGroup>
+</Project>

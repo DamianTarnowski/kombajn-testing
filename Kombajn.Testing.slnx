@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kombajn.Scenarios/Kombajn.Scenarios.csproj" />
+    <Project Path="src/Kombajn.Postgres.SchemaPool/Kombajn.Postgres.SchemaPool.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kombajn.Scenarios.Tests/Kombajn.Scenarios.Tests.csproj" />
+    <Project Path="tests/Kombajn.Postgres.SchemaPool.Tests/Kombajn.Postgres.SchemaPool.Tests.csproj" />
+  </Folder>
+</Solution>
