@@ -47,6 +47,12 @@ Run `dotnet run --no-restore`. The output is **`pay, retry`**. The runner remove
 
 The [full example](samples/Replay/Program.cs) also replays the reduced sequence and checks the failure identity.
 
+## Reproduce the retry in PostgreSQL
+
+The [combined example](samples/PostgresRetry/README.md) runs five writes against PostgreSQL. It shrinks a duplicate booking to `reserve, retry` and replays those two steps on a fresh schema. After adding a primary key and handling the conflict, both the replay and the original scenario must pass.
+
+The sample uses both published packages directly from NuGet.org. It also checks that no booking was lost and that every schema was released.
+
 ## Choose a package
 
 | Package | What you can do | Direct package dependencies |

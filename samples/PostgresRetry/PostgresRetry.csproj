@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <!-- Other samples opt into a local feed. This example starts with the published packages. -->
+    <RestoreConfigFile Condition="'$(RestoreConfigFile)' == '' and Exists('$(MSBuildThisFileDirectory)../../Kombajn.Testing.slnx')">$(MSBuildThisFileDirectory)../../NuGet.Config</RestoreConfigFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Kombajn.Scenarios" Version="[0.1.0-preview.1]" />
+    <PackageReference Include="Kombajn.Postgres.SchemaPool" Version="[0.1.0-preview.1]" />
+  </ItemGroup>
+</Project>
