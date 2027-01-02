@@ -8,6 +8,8 @@
 
 A reservation succeeds, but the reply never gets back to the client. The test also books three other seats. When the client retries, the aisle seat is booked twice.
 
+**[Download Replay Lab](https://github.com/DamianTarnowski/kombajn-testing/releases/download/v0.1.0-preview.2/Kombajn.ReplayLab.html)** (994 KiB). Open the HTML file offline and toggle the five requests. Which two are enough to book the seat twice? Compare all 32 recorded outcomes before and after the fix. No SDK or database required.
+
 **Kombajn** gives you two independent .NET libraries. **Scenarios** cuts the failing sequence down to `reserve` and `retry`. **SchemaPool** lets each attempt start with fresh tables in its own PostgreSQL schema.
 
 [Run the example](#run-the-example) · [Choose a package](#choose-a-package) · [Test an EF Core migration](docs/postgres-test-isolation.md) · [Usage guide](USAGE.md)
