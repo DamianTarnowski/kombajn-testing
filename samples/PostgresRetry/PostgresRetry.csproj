@@ -8,7 +8,7 @@
     <RestoreConfigFile Condition="'$(RestoreConfigFile)' == '' and Exists('$(MSBuildThisFileDirectory)../../Kombajn.Testing.slnx')">$(MSBuildThisFileDirectory)../../NuGet.Config</RestoreConfigFile>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Kombajn.Scenarios" Version="[0.1.0-preview.1]" />
-    <PackageReference Include="Kombajn.Postgres.SchemaPool" Version="[0.1.0-preview.1]" />
+    <PackageReference Include="Kombajn.Scenarios" Version="[0.1.0-preview.2]" />
+    <PackageReference Include="Kombajn.Postgres.SchemaPool" Version="[0.1.0-preview.2]" />
   </ItemGroup>
 </Project>

@@ -1,12 +1,20 @@
+![SchemaPool. Two items tables in separate PostgreSQL schemas hold 17 and 29.](https://raw.githubusercontent.com/DamianTarnowski/kombajn-testing/v0.1.0-preview.2/docs/assets/schema-pool.png)
+
 # Kombajn.Postgres.SchemaPool
 
+Two tests can create the same table in one database. **Kombajn.Postgres.SchemaPool** gives each test its own schema, search path and place for EF Core migration history.
+
+**.NET 10 and 11** · One direct dependency, Npgsql 10.0.4 or later.
+
+Install from NuGet.org after indexing, or [use the release files as a local feed](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/CONTRIBUTING.md#use-the-release-files).
+
 ```sh
-dotnet add package Kombajn.Postgres.SchemaPool --version 0.1.0-preview.1
+dotnet add package Kombajn.Postgres.SchemaPool --version 0.1.0-preview.2
 ```
 
-[Examples and usage guide](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.1/USAGE.md) · [Apache 2.0 license](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.1/LICENSE)
+[Run the xUnit migration tests](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/samples/XunitMigrations/README.md) · [Usage guide](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/USAGE.md) · [Source](https://github.com/DamianTarnowski/kombajn-testing/tree/v0.1.0-preview.2)
 
-Give each integration test a fresh schema in one existing PostgreSQL test database. Two tests can create the same unqualified table name at the same time. The only direct NuGet dependency is Npgsql. The package targets .NET 10 and .NET 11.
+For a runnable example, use the [two-file xUnit project](https://github.com/DamianTarnowski/kombajn-testing/tree/v0.1.0-preview.2/samples/XunitMigrations). It tests an upgrade and verifies cleanup after a failed insert.
 
 ## Use your own connection string
 
@@ -85,3 +93,9 @@ On disposal, the library checks the database, schema owner and lease marker. It 
 `ActiveLeaseCount` counts active leases. Check `FailedCleanupSchemas` for names involved in earlier cleanup failures, even when the active count is zero. Disposing a failed lease again returns the original failure. The pool does not retry destructive operations on a failed lease. If the callback and cleanup can both fail, prefer `RunInSchemaAsync` to preserve both causes.
 
 The default omits `public`. Enable `IncludePublicInSearchPath` only if you control that schema and need its objects. Review [PostgreSQL search path semantics](https://www.postgresql.org/docs/current/ddl-schemas.html#DDL-SCHEMAS-PATH) before doing so.
+
+## Feedback
+
+[Report an issue](https://github.com/DamianTarnowski/kombajn-testing/issues/new) with a small reproduction, package version and .NET version. Omit credentials, connection strings and customer data.
+
+[Release notes](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/CHANGELOG.md) · [Apache 2.0 license](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/LICENSE)

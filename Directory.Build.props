@@ -6,9 +6,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <Deterministic>true</Deterministic>
     <IsPackable>false</IsPackable>
-    <Version>0.1.0-preview.1</Version>
+    <Version>0.1.0-preview.2</Version>
     <Authors>Damian Tarnowski</Authors>
-    <Copyright>© 2026 Damian Tarnowski</Copyright>
+    <Copyright>© 2026–2027 Damian Tarnowski</Copyright>
     <Product>Kombajn</Product>
     <DebugType>portable</DebugType>
     <IncludeSymbols>true</IncludeSymbols>
@@ -22,6 +22,10 @@
     <EnableSourceLink>true</EnableSourceLink>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <ContinuousIntegrationBuild Condition="'$(Configuration)' == 'Release' And Exists('$(MSBuildThisFileDirectory).git')">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Kombajn.Scenarios' Or '$(MSBuildProjectName)' == 'Kombajn.Postgres.SchemaPool'">
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageValidationBaselineVersion>0.1.0-preview.1</PackageValidationBaselineVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(MSBuildProjectName)' == 'Kombajn.Scenarios' Or '$(MSBuildProjectName)' == 'Kombajn.Postgres.SchemaPool'">
     <None Include="$(MSBuildThisFileDirectory)LICENSE" Pack="true" PackagePath="/" />

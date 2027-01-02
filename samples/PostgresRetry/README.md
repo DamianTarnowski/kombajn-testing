@@ -2,7 +2,9 @@
 
 A booking service commits a reservation, but the client never receives the response. The client sends the same request again. Does the database contain one booking or two?
 
-This example uses [Kombajn.Scenarios](https://www.nuget.org/packages/Kombajn.Scenarios/0.1.0-preview.1) to find the shortest failing sequence for this case. [Kombajn.Postgres.SchemaPool](https://www.nuget.org/packages/Kombajn.Postgres.SchemaPool/0.1.0-preview.1) gives **every trial a fresh schema** in the same PostgreSQL test database. Both references are pinned to `0.1.0-preview.1`.
+This example uses [Kombajn.Scenarios](https://www.nuget.org/packages/Kombajn.Scenarios/0.1.0-preview.2) to find the shortest failing sequence for this case. [Kombajn.Postgres.SchemaPool](https://www.nuget.org/packages/Kombajn.Postgres.SchemaPool/0.1.0-preview.2) gives **every trial a fresh schema** in the same PostgreSQL test database. Both references are pinned to `0.1.0-preview.2`.
+
+**Using GitHub release assets?** [Restore the exact release files](../../CONTRIBUTING.md#use-the-release-files) with `--configfile samples/NuGet.Config`. Keep the database setup below, skip the NuGet.org restore and use `--no-restore` when running. The project defaults to the gallery even if a local package exists.
 
 ## Run from the repository root
 
@@ -16,7 +18,7 @@ dotnet run --project samples/PostgresRetry -c Release -f net11.0 --no-restore
 dotnet run --project samples/PostgresRetry -c Release -f net10.0 --no-restore
 ```
 
-With only the .NET 11 runtime, run the first two commands. To use packages built from this checkout instead, follow [Build packages](../../README.md#build-packages) and replace `./NuGet.Config` with `samples/NuGet.Config`.
+With only the .NET 11 runtime, run the first two commands. To use packages built from this checkout instead, follow [Build packages](../../CONTRIBUTING.md#build-packages) and replace `./NuGet.Config` with `samples/NuGet.Config`.
 
 ### Expected output
 

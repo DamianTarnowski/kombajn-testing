@@ -1,12 +1,20 @@
+![Scenarios. Five operations reduce to reserve and retry with seed 17.](https://raw.githubusercontent.com/DamianTarnowski/kombajn-testing/v0.1.0-preview.2/docs/assets/scenarios.png)
+
 # Kombajn.Scenarios
 
+A client retries a booking and gets two reservations. Which operations do you need to repeat? **Kombajn.Scenarios** removes unrelated steps while preserving the original failure.
+
+**.NET 10 and 11** · No NuGet dependencies.
+
+Install from NuGet.org after indexing, or [use the release files as a local feed](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/CONTRIBUTING.md#use-the-release-files).
+
 ```sh
-dotnet add package Kombajn.Scenarios --version 0.1.0-preview.1
+dotnet add package Kombajn.Scenarios --version 0.1.0-preview.2
 ```
 
-[Examples and usage guide](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.1/USAGE.md) · [Apache 2.0 license](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.1/LICENSE)
+[Reproduce a retry in PostgreSQL](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/samples/PostgresRetry/README.md) · [Usage guide](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/USAGE.md) · [Source](https://github.com/DamianTarnowski/kombajn-testing/tree/v0.1.0-preview.2)
 
-Run a sequence of operations on fresh state, check the initial state and each completed step, then replay or reduce a failure. The library uses only the .NET base class library. It targets .NET 10 and .NET 11.
+The banner illustrates the five-step PostgreSQL example. The in-memory version below starts with three operations and keeps the same two steps.
 
 ## Reproduce a duplicate booking
 
@@ -86,3 +94,9 @@ To exclude an unexecuted suffix, first replay `original.Replay with { StepIds = 
 The factory owns partial setup until it returns the state. The runner then awaits disposal. Cancellation is cooperative. A delegate that never finishes can hold up the run. A delegate timing out on its own token produces an exception diagnostic. Caller cancellation is recorded separately.
 
 `ScenarioEvidence.FormatRun` and `FormatReduction` produce bounded text for test output. Evidence includes identifiers supplied by the caller. Keep the complete replay or reduction report for further analysis.
+
+## Feedback
+
+[Report an issue](https://github.com/DamianTarnowski/kombajn-testing/issues/new) with a small reproduction, package version and .NET version. Omit credentials, connection strings and customer data.
+
+[Release notes](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/CHANGELOG.md) · [Apache 2.0 license](https://github.com/DamianTarnowski/kombajn-testing/blob/v0.1.0-preview.2/LICENSE)

@@ -45,4 +45,4 @@ Both schemas still use the same PostgreSQL role and database. They share connect
 
 This pattern fits trusted integration tests whose SQL can use a configurable search path. A system that requires a fixed schema, changes database-wide settings or tests permissions between roles needs a different boundary.
 
-Try the [two-context example](../README.md#run-the-examples-as-package-consumers) against a disposable local database. To explore the failure case, run the test named `AnExternalViewBlocksCleanupAndRestoresObjectsDroppedEarlier`.
+Try the [two-context example](../CONTRIBUTING.md#run-the-examples-as-package-consumers) against a disposable local database. To explore the failure case, run the test named `AnExternalViewBlocksCleanupAndRestoresObjectsDroppedEarlier`.

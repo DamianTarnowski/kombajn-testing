@@ -50,7 +50,7 @@ grep -q '^11\.' sdk.txt || fail 'Use the .NET 11 SDK.'
 msbuild=(-m:1 -nodeReuse:false -p:UseSharedCompilation=false -p:BuildInParallel=false -p:DisableImplicitLibraryPacksFolder=true)
 inputs() {
     sha256sum -- sdk.txt sdk-commit.txt eng/repeat-pack.sh global.json Directory.Build.props LICENSE NOTICE \
-        src/*/*.csproj src/*/*.cs src/*/README.md src/*/packages.lock.json
+        src/*/*.csproj src/*/*.cs src/*/README.md src/*/icon.png src/*/packages.lock.json
     find packages -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum --
 }
 
@@ -89,7 +89,7 @@ for name in "${libs[@]}"; do
     project="src/$name/$name.csproj"
     dotnet restore "$project" --configfile "$PWD/NuGet.Config" --locked-mode --no-http-cache "${msbuild[@]}"
     dotnet pack "$project" --configuration Release --no-restore --output "$PWD/out" \
-        -p:DeterministicTimestamp=1798243200 "${msbuild[@]}"
+        -p:DeterministicTimestamp=1798848000 "${msbuild[@]}"
 done
 inputs > after.sha256
 cmp -- inputs.sha256 after.sha256

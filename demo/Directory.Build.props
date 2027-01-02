@@ -1,0 +1,3 @@
+<Project>
+  <!-- File-based apps target the SDK in use. Keep the libraries' multi-targeting settings out of this demo. -->
+</Project>

@@ -2,13 +2,15 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>Kombajn.Scenarios</PackageId>
-    <Description>Run ordered .NET scenarios on fresh state, check invariants after each step, replay failures and reduce them to smaller reproductions.</Description>
-    <PackageTags>testing;scenarios;invariants;replay;dotnet</PackageTags>
+    <Description>Shrink a failing .NET test to a short replay. Check each step on fresh state and keep the original invariant and failure key. No package dependencies.</Description>
+    <PackageTags>testing;scenarios;invariants;replay;regression-testing;shrinking;dotnet;csharp</PackageTags>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <EnablePackageValidation>true</EnablePackageValidation>
   </PropertyGroup>
   <ItemGroup>
+    <None Remove="icon.png" />
+    <None Include="icon.png" Pack="true" PackagePath="/" />
     <None Remove="README.md" />
     <None Include="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>

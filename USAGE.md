@@ -62,17 +62,53 @@ A delegate can time out independently of the caller. The diagnostic records an e
 
 `Complete` means that no single deletion reproduced the same invariant ID and failure key within the checked candidates. Always treat an exhausted budget as an incomplete reduction.
 
+## Turn three steps into a two-step failure
+
+A checkout charges a customer twice after a retry. Did refreshing the page matter?
+
+Start in an empty directory outside this repository. Use the .NET 10 or 11 SDK and the console template's default implicit usings.
+
+```sh
+dotnet new console -n Checkout
+cd Checkout
+dotnet add package Kombajn.Scenarios --version 0.1.0-preview.2
+```
+
+Replace `Program.cs` with these 15 lines.
+
+```csharp
+using Kombajn.Scenarios;
+
+static ScenarioStep<StringWriter> Record(string step, string entry) =>
+    new(step, (log, _) => new ValueTask(log.WriteLineAsync(entry)));
+
+var checkout = new Scenario<StringWriter>("checkout", seed: 17,
+    [Record("pay", "charged"), Record("refresh", "viewed"), Record("retry", "charged")],
+    [new("charge-once", (log, _) => ValueTask.FromResult(
+        log.ToString().Split(Environment.NewLine).Count(e => e == "charged") <= 1
+            ? InvariantCheck.Passed() : InvariantCheck.Violated("double-charge")))]);
+var runner = new ScenarioRunner<StringWriter>((_, _) => ValueTask.FromResult(new StringWriter()));
+var failure = await runner.RunAsync(checkout);
+var reduced = await runner.ReduceAsync(checkout, failure);
+reduced.ThrowIfNotComplete();
+Console.WriteLine(string.Join(", ", reduced.Best.ExecutedStepIds));
+```
+
+Run `dotnet run --no-restore`. The output is **`pay, retry`**. The runner removed `refresh` and reproduced the same `double-charge` violation. Each candidate gets a fresh event log.
+
+The [full example](samples/Replay/Program.cs) also replays the reduced sequence and checks the failure identity.
+
 ## Install from a local feed
 
-To use the [checkout example](README.md#turn-three-steps-into-a-two-step-failure) with a locally built package, [build both packages](README.md#build-packages) first. Use Bash in the repository root and an unused sibling directory named `Checkout`.
+To use the [checkout example](#turn-three-steps-into-a-two-step-failure) with a locally built package, [build both packages](CONTRIBUTING.md#build-packages) first. Use Bash in the repository root and an unused sibling directory named `Checkout`.
 
 ```sh
 dotnet new console --no-restore --output ../Checkout
 cp samples/Checkout.NuGet.Config ../Checkout/NuGet.Config
 mkdir ../Checkout/feed
-cp artifacts/packages/Kombajn.Scenarios.0.1.0-preview.1.nupkg ../Checkout/feed/
+cp artifacts/packages/Kombajn.Scenarios.0.1.0-preview.2.nupkg ../Checkout/feed/
 cd ../Checkout
-dotnet add package Kombajn.Scenarios --version 0.1.0-preview.1 --no-restore
+dotnet add package Kombajn.Scenarios --version 0.1.0-preview.2 --no-restore
 dotnet restore --configfile NuGet.Config
 ```
 
